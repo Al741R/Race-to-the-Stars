@@ -1,0 +1,478 @@
+{
+    "generated_at": "2026-12-15",
+    "note": "Hand-trimmed starter snapshot (2 photos per moment, fetched from images-api.nasa.gov on 2026-12-15). Run `php artisan nasa:snapshot` to refresh with 12 per moment. Images are NOT stored: only NASA CDN URLs are derived from nasa_id.",
+    "moments": {
+        "mercury-seven": {
+            "total_hits": 355,
+            "items": [
+                {
+                    "nasa_id": "s62-02846",
+                    "title": "INSERTION - ASTRONAUT CARPENTER - MERCURY-ATLAS (MA)-7 - CAPE",
+                    "description": "Project Mercury astronaut M. Scott Carpenter, prime pilot for the Mercury-Atlas 7 (MA-7) mission, is assisted into the MA-7 spacecraft at Launch Pad 14, Cape Canaveral, Florida.",
+                    "date_created": "1962-05-24",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["Mercury", "Astronaut"]
+                },
+                {
+                    "nasa_id": "s62-05161",
+                    "title": "Astronaut L. Gordon Cooper participates in Mercury water egress training",
+                    "description": "Astronaut L. Gordon Cooper Jr. participates in Mercury water egress training, wearing a snorkel and holding a camera for underwater photography.",
+                    "date_created": "1962-09-12",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["Mercury", "Training", "Astronaut"]
+                }
+            ]
+        },
+        "friendship-7": {
+            "total_hits": 33,
+            "items": [
+                {
+                    "nasa_id": "9139490",
+                    "title": "Mercury Project",
+                    "description": "The launch of the MA-6, Friendship 7, on February 20, 1962, the first U.S. manned orbital flight.",
+                    "date_created": "1962-02-20",
+                    "center": "MSFC",
+                    "photographer": null,
+                    "keywords": [
+                        "Mercury Atlas",
+                        "Friendship 7",
+                        "John H. Glenn"
+                    ]
+                },
+                {
+                    "nasa_id": "s62-00380",
+                    "title": "View of Friendship 7 capsule on top of booster rocket",
+                    "description": "Close-up view of the Mercury Atlas 6 (MA-6) Friendship 7 capsule on top of its booster rocket with catwalk still attached.",
+                    "date_created": "1962-02-20",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": []
+                }
+            ]
+        },
+        "gemini-spacewalk": {
+            "total_hits": 54,
+            "items": [
+                {
+                    "nasa_id": "s66-38050",
+                    "title": "GEMINI-9 - EARTH SKY - EVA",
+                    "description": "Astronaut Eugene A. Cernan took this close-up view of the Gemini-9A spacecraft during his extravehicular activity (EVA).",
+                    "date_created": "1966-06-05",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["GEMINI 9 FLIGHT", "EXTRAVEHICULAR ACTIVITY"]
+                },
+                {
+                    "nasa_id": "s66-62920",
+                    "title": "Gemini 12 spacecraft seen during EVA",
+                    "description": "Astronaut Edwin E. Aldrin Jr. took this picture of the Gemini-12 spacecraft during standup extravehicular activity with the hatch open.",
+                    "date_created": "1966-11-13",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["GEMINI 12 FLIGHT", "EXTRAVEHICULAR ACTIVITY"]
+                }
+            ]
+        },
+        "gemini-rendezvous": {
+            "total_hits": 62,
+            "items": [
+                {
+                    "nasa_id": "s65-63198",
+                    "title": "View of the Gemini 6 and Gemini 7 rendezvous",
+                    "description": "The Gemini-7 spacecraft as seen from the Gemini-6 spacecraft during their rendezvous, approximately 39 feet apart.",
+                    "date_created": "1965-12-15",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["GEMINI 6 FLIGHT", "GEMINI 7 FLIGHT"]
+                },
+                {
+                    "nasa_id": "S65-63189",
+                    "title": "Gemini VI Mission Image - Rendezvous with Gemini VII",
+                    "description": "The Gemini-7 spacecraft as seen from the Gemini-6 spacecraft during their rendezvous mission in space.",
+                    "date_created": "1965-12-17",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["GEMINI 6 FLIGHT", "GEMINI 7 FLIGHT"]
+                }
+            ]
+        },
+        "apollo-8": {
+            "total_hits": 116,
+            "items": [
+                {
+                    "nasa_id": "as08-14-2383",
+                    "title": "Apollo 8 Mission image, Earth over the horizon of the moon",
+                    "description": "Earthrise: the Earth rising over the lunar horizon, photographed by the Apollo 8 crew in lunar orbit.",
+                    "date_created": "1968-12-24",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["Apollo", "Apollo 8", "Earth", "Moon"]
+                },
+                {
+                    "nasa_id": "S68-56007",
+                    "title": "Mission Control Center (MCC) - Apollo 8",
+                    "description": "Overall view of the Mission Operations Control Room on the third day of the Apollo 8 lunar orbit mission.",
+                    "date_created": "1968-12-25",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["APOLLO 8 FLIGHT", "FLIGHT CONTROL"]
+                }
+            ]
+        },
+        "apollo-11": {
+            "total_hits": 416,
+            "items": [
+                {
+                    "nasa_id": "jsc2007e034221",
+                    "title": "Apollo 11 spacecraft pre-launch",
+                    "description": "Personnel atop the 402-ft. Mobile Service Structure look back at the Apollo 11 spacecraft as the tower is moved away during a Countdown Demonstration Test.",
+                    "date_created": "1969-07-11",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["Apollo", "Apollo 11", "Launch"]
+                },
+                {
+                    "nasa_id": "624109main_1969-05-20-2_full",
+                    "title": "Apollo 11 Rollout",
+                    "description": "Carrying the Apollo 11 Saturn V rocket and mobile launcher, the crawler inches its way to Launch Pad 39A.",
+                    "date_created": "1969-05-20",
+                    "center": "KSC",
+                    "photographer": "NASA",
+                    "keywords": ["Apollo", "Apollo 11", "Saturn V"]
+                }
+            ]
+        },
+        "apollo-13": {
+            "total_hits": 109,
+            "items": [
+                {
+                    "nasa_id": "S70-36485",
+                    "title": "Official Portrait - Apollo 13 - Prime Crew",
+                    "description": "The prime crew of the Apollo 13 lunar landing mission: James A. Lovell Jr., John L. Swigert Jr. and Fred W. Haise Jr.",
+                    "date_created": "1970-04-29",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["APOLLO 13 FLIGHT", "ASTRONAUTS"]
+                },
+                {
+                    "nasa_id": "S70-15501",
+                    "title": "Astronaut James Lovell reads newspaper account of Apollo 13 safe recovery",
+                    "description": "Apollo 13 commander James A. Lovell Jr. reads a newspaper account of the safe recovery aboard the USS Iwo Jima.",
+                    "date_created": "1970-04-17",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["APOLLO 13", "ASTRONAUTS"]
+                }
+            ]
+        },
+        "lunar-rover": {
+            "total_hits": 151,
+            "items": [
+                {
+                    "nasa_id": "as17-146-22367",
+                    "title": "View of the Lunar Roving Vehicle in its final parking space",
+                    "description": "The Lunar Roving Vehicle used by Eugene A. Cernan and Harrison H. Schmitt at the Taurus-Littrow landing site.",
+                    "date_created": "1972-12-13",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["APOLLO 17 FLIGHT", "LUNAR ROVING VEHICLES"]
+                },
+                {
+                    "nasa_id": "as15-88-11901",
+                    "title": "Lunar Roving Vehicle photographed against lunar background during EVA",
+                    "description": "The Lunar Roving Vehicle photographed alone against the lunar background during the third Apollo 15 moonwalk.",
+                    "date_created": "1971-08-01",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["APOLLO 15 FLIGHT", "EXTRAVEHICULAR ACTIVITY"]
+                }
+            ]
+        },
+        "sts-1": {
+            "total_hits": 70,
+            "items": [
+                {
+                    "nasa_id": "8111969",
+                    "title": "Space Shuttle Projects",
+                    "description": "The new era in space flight began on April 12, 1981, when the first Space Shuttle mission (STS-1) was launched.",
+                    "date_created": "1981-04-12",
+                    "center": "MSFC",
+                    "photographer": null,
+                    "keywords": [
+                        "STS-1 Launch",
+                        "Space Shuttle",
+                        "Orbiter Columbia"
+                    ]
+                },
+                {
+                    "nasa_id": "S81-30460",
+                    "title": "Launch Views - Columbia - STS-1 Mission - KSC",
+                    "description": "A remote camera at Launch Pad 39A captured the maiden flight of space shuttle Columbia.",
+                    "date_created": "1981-04-12",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": []
+                }
+            ]
+        },
+        "hubble": {
+            "total_hits": 69,
+            "items": [
+                {
+                    "nasa_id": "s31-10-018",
+                    "title": "STS-31 pre-deployment checkout of the Hubble Space Telescope (HST) on OV-103",
+                    "description": "The Hubble Space Telescope is held in a pre-deployment position by Discovery's remote manipulator system.",
+                    "date_created": "1990-04-25",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": [
+                        "DISCOVERY (ORBITER)",
+                        "HUBBLE SPACE TELESCOPE",
+                        "STS-31"
+                    ]
+                },
+                {
+                    "nasa_id": "s31-76-034",
+                    "title": "STS-31 Hubble Space Telescope (HST) is grappled by OV-103 RMS",
+                    "description": "Hubble, grappled by the remote manipulator system, is held against the blackness of space with both solar array wings extended.",
+                    "date_created": "1990-04-24",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["HUBBLE SPACE TELESCOPE", "SOLAR ARRAYS"]
+                }
+            ]
+        },
+        "shuttle-launches": {
+            "total_hits": 24505,
+            "items": [
+                {
+                    "nasa_id": "201002060004HQ",
+                    "title": "Space Shuttle Endeavour on Launch Pad",
+                    "description": "The space shuttle Endeavour on pad 39A at NASA Kennedy Space Center before the STS-130 mission.",
+                    "date_created": "2010-02-06",
+                    "center": "HQ",
+                    "photographer": "NASA/Bill Ingalls",
+                    "keywords": ["Endeavour", "Kennedy Space Center"]
+                },
+                {
+                    "nasa_id": "201102240008HQ",
+                    "title": "Space Shuttle Discovery Launch",
+                    "description": "Post-launch traditional beans and cornbread at the Launch Control Center after the launch of Discovery.",
+                    "date_created": "2011-02-24",
+                    "center": "HQ",
+                    "photographer": "NASA/Bill Ingalls",
+                    "keywords": ["Cape Canaveral", "Florida"]
+                }
+            ]
+        },
+        "sts-135": {
+            "total_hits": 2815,
+            "items": [
+                {
+                    "nasa_id": "201107080019HQ",
+                    "title": "STS-135 Launch Day",
+                    "description": "STS-135 crew members in the Astrovan as they ride to launch pad 39A to board space shuttle Atlantis.",
+                    "date_created": "2011-07-07",
+                    "center": "HQ",
+                    "photographer": "NASA/Jerry Ross",
+                    "keywords": ["Astrovan", "Kennedy Space Center"]
+                },
+                {
+                    "nasa_id": "201107080061HQ",
+                    "title": "STS-135 Launch Day",
+                    "description": "Crowds seen out the front window of the Astrovan carrying the STS-135 crew to launch pad 39A.",
+                    "date_created": "2011-07-07",
+                    "center": "HQ",
+                    "photographer": "NASA/Jerry Ross",
+                    "keywords": ["Astrovan", "Kennedy Space Center"]
+                }
+            ]
+        },
+        "iss-assembly": {
+            "total_hits": 672,
+            "items": [
+                {
+                    "nasa_id": "0203030",
+                    "title": "International Space Station (ISS)",
+                    "description": "The Integrated Truss Assembly (S1) is suspended over the Space Shuttle payload bay by Canadarm2.",
+                    "date_created": "2002-10-10",
+                    "center": "MSFC",
+                    "photographer": null,
+                    "keywords": ["Integrated Truss Assembly", "Canadarm2"]
+                },
+                {
+                    "nasa_id": "0201666",
+                    "title": "International Space Station (ISS)",
+                    "description": "The International Space Station is an unparalleled international scientific and technological cooperative venture.",
+                    "date_created": "1999-01-01",
+                    "center": "MSFC",
+                    "photographer": null,
+                    "keywords": ["International Space Station Assembly", "ISS"]
+                }
+            ]
+        },
+        "iss-spacewalks": {
+            "total_hits": 5399,
+            "items": [
+                {
+                    "nasa_id": "iss072e487421",
+                    "title": "Astronaut Suni Williams during a spacewalk outside the International Space Station",
+                    "description": "Expedition 72 Commander Suni Williams during a spacewalk where she replaced a rate gyro assembly.",
+                    "date_created": "2025-01-16",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": []
+                },
+                {
+                    "nasa_id": "iss058e015351",
+                    "title": "A pair of U.S. spacesuits inside the Quest airlock",
+                    "description": "A pair of spacesuits during servicing work inside the Quest airlock where U.S. spacewalks are staged.",
+                    "date_created": "2019-02-17",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": []
+                }
+            ]
+        },
+        "iss-life": {
+            "total_hits": 11115,
+            "items": [
+                {
+                    "nasa_id": "iss071e379502",
+                    "title": "NASA astronauts Suni Williams, Mike Barratt, and Butch Wilmore",
+                    "description": "NASA astronauts work on lab maintenance tasks aboard the International Space Station.",
+                    "date_created": "2024-07-23",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["Astronaut", "Expedition 71"]
+                },
+                {
+                    "nasa_id": "iss073-s-001",
+                    "title": "Expedition 73 Insignia",
+                    "description": "The official insignia of the Expedition 73 crew on the International Space Station.",
+                    "date_created": "2024-07-15",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": []
+                }
+            ]
+        },
+        "iss-earth": {
+            "total_hits": 1426,
+            "items": [
+                {
+                    "nasa_id": "iss044e012986",
+                    "title": "Earth observations taken by Expedition 44 crewmember",
+                    "description": "A night Earth observation of an Aurora Borealis captured by Scott Kelly of Expedition 44.",
+                    "date_created": "2015-07-13",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["ISS", "Expedition 44"]
+                },
+                {
+                    "nasa_id": "iss045e013851",
+                    "title": "Earth Observation from the International Space Station",
+                    "description": "Night Earth Observation from the International Space Station.",
+                    "date_created": "2015-09-17",
+                    "center": "JSC",
+                    "photographer": null,
+                    "keywords": ["ISS", "Expedition 45"]
+                }
+            ]
+        },
+        "artemis-1": {
+            "total_hits": 1314,
+            "items": [
+                {
+                    "nasa_id": "NHQ202211160009",
+                    "title": "Artemis I Launch",
+                    "description": "NASA's Space Launch System rocket carrying the Orion spacecraft launches on the Artemis I flight test, Nov. 16, 2022.",
+                    "date_created": "2022-11-16",
+                    "center": "HQ",
+                    "photographer": "NASA/Joel Kowsky",
+                    "keywords": ["Artemis", "Artemis I"]
+                },
+                {
+                    "nasa_id": "NHQ202211160011",
+                    "title": "Artemis I Launch",
+                    "description": "The Space Launch System rocket carrying Orion launches from Launch Complex 39B at Kennedy Space Center.",
+                    "date_created": "2022-11-16",
+                    "center": "HQ",
+                    "photographer": "NASA/Bill Ingalls",
+                    "keywords": ["Artemis", "Artemis I"]
+                }
+            ]
+        },
+        "sls": {
+            "total_hits": 11626,
+            "items": [
+                {
+                    "nasa_id": "DSC00134",
+                    "title": "Space Launch System (SLS) rocket and Orion Spacecraft rollout at Kennedy Space Center",
+                    "description": "SLS and Orion roll out of the Vehicle Assembly Building to Launch Pad 39B for the first time on March 17, 2022.",
+                    "date_created": "2022-03-17",
+                    "center": "MSFC",
+                    "photographer": "Brandon Hancock",
+                    "keywords": ["SLS", "Launch"]
+                },
+                {
+                    "nasa_id": "KSC_08252022_Artemis I view from Playalinda Beach-1",
+                    "title": "Artemis I Space Launch System",
+                    "description": "SLS with Orion aboard atop the mobile launcher at Launch Pad 39B.",
+                    "date_created": "2022-08-25",
+                    "center": "MSFC",
+                    "photographer": "NASA/Brandon Hancock",
+                    "keywords": ["SLS", "KSC"]
+                }
+            ]
+        },
+        "orion": {
+            "total_hits": 8197,
+            "items": [
+                {
+                    "nasa_id": "art002e012489",
+                    "title": "NASA’s Orion Spacecraft",
+                    "description": "Orion pictured from a camera on its solar array wings during Artemis II.",
+                    "date_created": "2026-04-07",
+                    "center": "JSC",
+                    "photographer": "NASA",
+                    "keywords": ["Artemis II", "Orion"]
+                },
+                {
+                    "nasa_id": "GRC-2019-C-12257",
+                    "title": "Orion Spacecraft Arrives in Ohio Aboard the Super Guppy at Mansfield Lahm Airport",
+                    "description": "Orion Spacecraft arrives in Ohio aboard the Super Guppy.",
+                    "date_created": "2019-11-25",
+                    "center": "GRC",
+                    "photographer": "NASA/GRC/Bridget Caswell",
+                    "keywords": ["Orion Spacecraft"]
+                }
+            ]
+        },
+        "artemis-2-crew": {
+            "total_hits": 2782,
+            "items": [
+                {
+                    "nasa_id": "JB5_0746",
+                    "title": "Artemis II Crew Recovery",
+                    "description": "U.S. Navy divers and Artemis II astronauts aboard an inflatable raft after egressing Orion.",
+                    "date_created": "2026-04-10",
+                    "center": "JSC",
+                    "photographer": "NASA / James Blair",
+                    "keywords": ["Artemis II", "Crew Recovery"]
+                },
+                {
+                    "nasa_id": "KSC-20230807-PH-KLS01_0518",
+                    "title": "Artemis II Crew with EGS",
+                    "description": "An Artemis II crew member exits the Orion crew module at Kennedy Space Center, Aug. 7, 2023.",
+                    "date_created": "2023-08-07",
+                    "center": "KSC",
+                    "photographer": "NASA/Kim Shiflett",
+                    "keywords": ["Artemis II", "Astronauts"]
+                }
+            ]
+        }
+    }
+}
