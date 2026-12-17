@@ -162,6 +162,24 @@ class NasaImageServiceTest extends TestCase
         $this->assertSame('good', $result['items'][0]['nasa_id']);
     }
 
+    public function test_an_empty_photo_reply_does_not_replace_the_stale_copy(): void
+    {
+        Http::fakeSequence('images-api.nasa.gov/*')
+            ->push($this->nasaResponse([['nasa_id' => 'as11-40-5875']]))
+            ->push($this->nasaResponse([]))
+            ->push('down', 503);
+
+        $this->service()->find('as11-40-5875');
+        $this->travel(25)->hours();
+        $this->assertTrue($this->service()->find('as11-40-5875')['missing']);
+        $this->travel(25)->hours();
+
+        $result = $this->service()->find('as11-40-5875');
+
+        $this->assertSame('stale', $result['source']);
+        $this->assertSame('as11-40-5875', $result['photo']['nasa_id']);
+    }
+
     public function test_offline_result_keeps_the_requested_page(): void
     {
         Http::fake(fn () => throw new ConnectionException('timeout'));

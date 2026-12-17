@@ -182,9 +182,13 @@ class NasaImageService
                 $fresh = $live();
                 Cache::put($key, $fresh, $ttl);
 
-                // An empty search page is never kept as the outage backup,
-                // so one odd empty reply can't wipe out a good saved copy.
-                if (($fresh['items'] ?? null) !== []) {
+                // An empty search page or a "photo not found" reply is never
+                // kept as the outage backup, so one odd empty reply can't wipe
+                // out a good saved copy.
+                $emptyReply = ($fresh['items'] ?? null) === []
+                    || (array_key_exists('photo', $fresh) && $fresh['photo'] === null);
+
+                if (! $emptyReply) {
                     Cache::forever('nasa:stale:'.$key, $fresh);
                 }
 
