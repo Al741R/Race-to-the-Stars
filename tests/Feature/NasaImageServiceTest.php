@@ -129,4 +129,65 @@ class NasaImageServiceTest extends TestCase
         $this->assertSame('https://images-assets.nasa.gov/image/KSC%20view%201/KSC%20view%201~thumb.jpg', $photo['thumb_url']);
         $this->assertNull($this->service()->normalize(['title' => 'no id']));
     }
+
+    public function test_has_more_counts_raw_items_even_when_one_is_dropped(): void
+    {
+        config(['services.nasa.page_size' => 2]);
+        $response = $this->nasaResponse([['nasa_id' => 'a'], ['nasa_id' => 'b']], 50);
+        unset($response['collection']['items'][1]['data'][0]['nasa_id']);
+        Http::fake(['images-api.nasa.gov/*' => Http::response($response)]);
+
+        $result = $this->service()->search($this->moment);
+
+        $this->assertCount(1, $result['items']);
+        $this->assertTrue($result['has_more']);
+    }
+
+    public function test_an_empty_reply_does_not_replace_the_stale_copy(): void
+    {
+        Http::fakeSequence('images-api.nasa.gov/*')
+            ->push($this->nasaResponse([['nasa_id' => 'good']]))
+            ->push($this->nasaResponse([]))
+            ->push('down', 503)
+            ->push('down', 503);
+
+        $this->service()->search($this->moment);
+        $this->travel(7)->hours();
+        $this->assertSame([], $this->service()->search($this->moment)['items']);
+        $this->travel(7)->hours();
+
+        $result = $this->service()->search($this->moment);
+
+        $this->assertSame('stale', $result['source']);
+        $this->assertSame('good', $result['items'][0]['nasa_id']);
+    }
+
+    public function test_an_empty_photo_reply_does_not_replace_the_stale_copy(): void
+    {
+        Http::fakeSequence('images-api.nasa.gov/*')
+            ->push($this->nasaResponse([['nasa_id' => 'as11-40-5875']]))
+            ->push($this->nasaResponse([]))
+            ->push('down', 503)
+            ->push('down', 503);
+
+        $this->service()->find('as11-40-5875');
+        $this->travel(25)->hours();
+        $this->assertTrue($this->service()->find('as11-40-5875')['missing']);
+        $this->travel(25)->hours();
+
+        $result = $this->service()->find('as11-40-5875');
+
+        $this->assertSame('stale', $result['source']);
+        $this->assertSame('as11-40-5875', $result['photo']['nasa_id']);
+    }
+
+    public function test_offline_result_keeps_the_requested_page(): void
+    {
+        Http::fake(fn () => throw new ConnectionException('timeout'));
+
+        $result = $this->service()->search($this->moment, 3);
+
+        $this->assertSame('offline', $result['source']);
+        $this->assertSame(3, $result['page']);
+    }
 }

@@ -54,6 +54,7 @@ class NasaImageService
 
         $result = $this->remember($key, (int) config('services.nasa.list_ttl'), function () use ($params, $moment, $pageSize, $page) {
             $collection = $this->get('/search', $params);
+            $received = count($collection['items'] ?? []);
 
             $items = array_values(array_filter(array_map(
                 fn (array $item) => $this->normalize($item),
@@ -69,9 +70,11 @@ class NasaImageService
                 'total' => $total,
                 'page' => $page,
                 // NASA only serves the first 10,000 hits (page * page_size).
-                'has_more' => $page * $pageSize < min($total, 10000) && count($items) === $pageSize,
+                'has_more' => $page * $pageSize < min($total, 10000) && $received === $pageSize,
             ];
-        }, fn () => $this->snapshotPage($moment['slug'], $page, $pageSize));
+        }, fn () => $this->snapshotPage($moment['slug'], $page, $pageSize), [
+            'items' => [], 'total' => 0, 'page' => $page, 'has_more' => false,
+        ]);
 
         return $result + ['ms' => $this->elapsed($started)];
     }
@@ -178,7 +181,16 @@ class NasaImageService
             try {
                 $fresh = $live();
                 Cache::put($key, $fresh, $ttl);
-                Cache::forever('nasa:stale:'.$key, $fresh);
+
+                // An empty search page or a "photo not found" reply is never
+                // kept as the outage backup, so one odd empty reply can't wipe
+                // out a good saved copy.
+                $emptyReply = ($fresh['items'] ?? null) === []
+                    || (array_key_exists('photo', $fresh) && $fresh['photo'] === null);
+
+                if (! $emptyReply) {
+                    Cache::forever('nasa:stale:'.$key, $fresh);
+                }
 
                 return $fresh + ['source' => 'live'];
             } catch (Throwable $e) {
