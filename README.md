@@ -7,6 +7,11 @@ of the photos they save, with a note and a 1–5 star rating.
 
 **Stack:** Laravel 13 · Inertia 3 · Vue 3 (TypeScript) · Tailwind CSS 4 · PostgreSQL (SQLite also works)
 
+The brief's examples use React, but its stack setup allows "React, Vue, or frontend library of your choice"
+with Inertia. This project uses Vue 3 through the official Laravel Vue starter kit.
+
+**Repository:** https://github.com/Al741R/Race-to-the-Stars
+
 ## The story
 
 | #   | Chapter                     | Years       | Moments (each one is a query to the NASA API)                    |
@@ -20,6 +25,14 @@ of the photos they save, with a note and a 1–5 star rating.
 
 The chapters, their narration and their API queries all live in [`config/missions.php`](config/missions.php).
 
+### Why the NASA Image and Video Library
+
+- Every item has a title, date, NASA-written description and mission keywords, so photos can be ordered
+  into chapters on a timeline instead of shown as a plain list.
+- It covers the whole story, from the late 1950s to Artemis.
+- It needs no API key, and its image hosts load on our network. (Our first pick, the Art Institute of
+  Chicago API, served images through a service our local network blocked.)
+
 ## Features and where to find them
 
 | Requirement                        | Where                                                                                                                          |
@@ -29,12 +42,26 @@ The chapters, their narration and their API queries all live in [`config/mission
 | Fallback when the API fails        | Cache → live → stale copy → database snapshot (`nasa_photos` table), plus a 60 s cool-down after a failure                     |
 | Pagination / lazy loading          | "Load more" on each moment (Inertia merge prop), deferred chapter covers on the intro, `loading="lazy"` images                 |
 | Load-time evidence                 | The badge on every gallery and photo shows the source (live / cache / snapshot) and server time in ms                          |
-| Narrative structure                | Intro → 5 ordered chapters, chapter "bridges", a timeline rail, scroll reveal and page transitions                             |
+| Narrative structure                | Intro → 5 ordered chapters, chapter "bridges", a timeline rail, scroll reveal and a "lift-off" page entrance                   |
 | Auth                               | Laravel Fortify: register, login, logout, password reset, email verification, 2FA, passkeys                                    |
 | CRUD linked to API data            | Mission Log: create from a photo page, list, edit note/rating, delete                                                          |
 | Users change only their own data   | [`app/Policies/MissionLogPolicy.php`](app/Policies/MissionLogPolicy.php), enforced in `MissionLogController` and form requests |
 | Missing API items                  | Log entries are re-checked every 12 h; photos NASA removed are flagged "No longer in NASA's library"                           |
 | Validation                         | `StoreMissionLogRequest`, `UpdateMissionLogRequest` (rating 1–5, note ≤ 1000, no duplicates)                                   |
+
+### Cookies, sessions and requests
+
+- **Session:** logging in creates a row in the `sessions` table (`SESSION_DRIVER=database`, 120 minute
+  lifetime). The browser only holds an encrypted, HttpOnly session cookie that points to it.
+- **CSRF:** Laravel also sets an `XSRF-TOKEN` cookie. Inertia's requests send it back in the
+  `X-XSRF-TOKEN` header, and Laravel rejects any form post whose token does not match.
+- **Requests:** clicking a link makes Inertia send an XHR request with the `X-Inertia` header. Laravel
+  answers with JSON (page component + props) instead of a full HTML page, so the page swaps without a
+  reload. The session cookie rides along, which is how the `auth` middleware knows who is asking.
+- **Logout:** invalidates the session and regenerates the CSRF token.
+
+To see this in the demo: open DevTools → Application → Cookies (`race-to-the-stars-session` and
+`XSRF-TOKEN`), then the Network tab while clicking between chapters (XHR requests with `X-Inertia`).
 
 ### How a NASA request flows
 
@@ -160,7 +187,25 @@ resources/js/pages/                    Journey, chapters/Show, photos/Show, miss
 resources/js/components/story/         NasaImage, TimelineRail, PhotoCard, StarRating, ApiBadge
 ```
 
+## Team
+
+| Member     | Role                                  |
+| ---------- | ------------------------------------- |
+| [Member 1] | Project Lead / Quality Assurance Lead |
+| [Member 2] | Technical Lead (Backend)              |
+| [Member 3] | Technical Lead (Frontend)             |
+| [Member 4] | Documentation & Styling Lead          |
+
+## AI tools, templates and borrowed code
+
+- **Claude (Anthropic)** helped plan the story, write and review code (NASA service, Mission Log, Vue
+  pages, tests) and draft this README and the report. The team reviewed, ran and tested all of it.
+- **[Laravel Vue starter kit](https://github.com/laravel/vue-starter-kit):** project skeleton, Fortify
+  auth pages, settings pages, layouts.
+- **[shadcn-vue](https://www.shadcn-vue.com)** components (from the starter kit), **Lucide** icons, and
+  the **Space Grotesk** font.
+
 ## Credits
 
-Photos and metadata: NASA Image and Video Library. NASA does not endorse this project. Built from the
-Laravel Vue starter kit.
+Photos and metadata: [NASA Image and Video Library](https://images.nasa.gov). NASA does not endorse this
+project.
