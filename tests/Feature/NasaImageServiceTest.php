@@ -167,6 +167,7 @@ class NasaImageServiceTest extends TestCase
         Http::fakeSequence('images-api.nasa.gov/*')
             ->push($this->nasaResponse([['nasa_id' => 'as11-40-5875']]))
             ->push($this->nasaResponse([]))
+            ->push('down', 503)
             ->push('down', 503);
 
         $this->service()->find('as11-40-5875');
