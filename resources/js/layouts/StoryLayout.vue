@@ -19,7 +19,7 @@ function logout() {
 
 <template>
     <div
-        class="starfield relative min-h-screen bg-[#05060f] text-slate-200 selection:bg-sky-400/30"
+        class="starfield relative min-h-screen overflow-x-clip bg-[#05060f] text-slate-200 selection:bg-sky-400/30"
     >
         <header
             class="sticky top-0 z-40 border-b border-white/5 bg-[#05060f]/70 backdrop-blur-md"
