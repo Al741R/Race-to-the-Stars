@@ -191,10 +191,10 @@ resources/js/components/story/         NasaImage, TimelineRail, PhotoCard, StarR
 
 | Member     | Role                                  |
 | ---------- | ------------------------------------- |
-| [Member 1] | Project Lead / Quality Assurance Lead |
-| [Member 2] | Technical Lead (Backend)              |
-| [Member 3] | Technical Lead (Frontend)             |
-| [Member 4] | Documentation & Styling Lead          |
+| Chris Jowil S. Casillano | Project Lead / Quality Assurance Lead |
+|                          | Technical Lead (Backend)              |
+|                          | Technical Lead (Frontend)             |
+|                          | Documentation & Styling Lead          |
 
 ## AI tools, templates and borrowed code
 
