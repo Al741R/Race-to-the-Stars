@@ -35,7 +35,9 @@ function remove() {
             <ArrowLeft class="size-4" /> Back to Mission Log
         </Link>
 
-        <div class="mt-6 grid gap-8 sm:grid-cols-[220px_1fr]">
+        <div
+            class="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[220px_minmax(0,1fr)]"
+        >
             <div>
                 <NasaImage
                     :src="log.thumb_url"

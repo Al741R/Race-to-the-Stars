@@ -83,9 +83,9 @@ function photoHref(photo: Photo) {
 
     <div
         :key="chapter.slug"
-        class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[200px_1fr]"
+        class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[200px_minmax(0,1fr)]"
     >
-        <aside class="lg:sticky lg:top-24 lg:self-start">
+        <aside class="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <Link
                 href="/"
                 class="mb-6 hidden items-center gap-1 text-xs text-slate-500 hover:text-slate-300 lg:inline-flex"

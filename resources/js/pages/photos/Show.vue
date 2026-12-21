@@ -91,7 +91,10 @@ function save() {
             </p>
         </div>
 
-        <div v-else class="mt-6 grid gap-10 lg:grid-cols-[1fr_380px]">
+        <div
+            v-else
+            class="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_380px]"
+        >
             <figure>
                 <a
                     :href="photo.image_url ?? photo.thumb_url ?? '#'"

@@ -74,7 +74,7 @@ onBeforeUnmount(() => observer?.disconnect());
                 1959 → today
             </p>
             <h1
-                class="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-white sm:text-7xl"
+                class="mt-4 max-w-4xl text-4xl font-bold tracking-tight break-words text-white min-[400px]:text-5xl sm:text-7xl"
             >
                 {{ intro.title }}
             </h1>
@@ -108,9 +108,9 @@ onBeforeUnmount(() => observer?.disconnect());
 
     <!-- Chapters, with the timeline rail beside them -->
     <div
-        class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[200px_1fr]"
+        class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[200px_minmax(0,1fr)]"
     >
-        <aside class="lg:sticky lg:top-24 lg:self-start">
+        <aside class="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <p
                 class="mb-4 font-mono text-[10px] tracking-[0.3em] text-slate-500 uppercase"
             >
@@ -119,7 +119,7 @@ onBeforeUnmount(() => observer?.disconnect());
             <TimelineRail :chapters="chapters" :active="active" anchors />
         </aside>
 
-        <div class="space-y-28">
+        <div class="min-w-0 space-y-28">
             <section
                 v-for="(chapter, i) in chapters"
                 :id="chapter.slug"
@@ -129,7 +129,7 @@ onBeforeUnmount(() => observer?.disconnect());
             >
                 <div
                     v-reveal
-                    class="grid items-center gap-8 md:grid-cols-2"
+                    class="grid grid-cols-1 items-center gap-8 md:grid-cols-2"
                     :class="i % 2 ? 'md:[&>*:first-child]:order-2' : ''"
                 >
                     <Link
@@ -159,7 +159,7 @@ onBeforeUnmount(() => observer?.disconnect());
                         />
                     </Link>
 
-                    <div>
+                    <div class="min-w-0">
                         <p
                             class="font-mono text-xs tracking-[0.25em] uppercase"
                             :class="accents[chapter.accent].text"
